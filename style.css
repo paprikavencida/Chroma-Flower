@@ -1,3 +1,12 @@
+
+/* ========================================
+   CHROMA FLOWER
+   Main stylesheet
+======================================== */
+
+
+/* 01. ROOT AND BRAND VARIABLES */
+
 :root {
   color-scheme: light;
 
@@ -17,6 +26,9 @@
   --muted: #62564B;
   --subtle: #7A6D5E;
 
+  --sans: Inter, "Segoe UI", Arial, sans-serif;
+  --mono: "DM Mono", monospace;
+
   /* Interface */
   --border: #D9CFC4;
   --border-strong: #B9AA95;
@@ -34,7 +46,8 @@
   --transition: 180ms ease;
 }
 
-/* 02. Reset and base */
+
+/* 02. RESET AND BASE */
 
 * {
   box-sizing: border-box;
@@ -58,13 +71,7 @@ body {
     var(--bg);
 
   color: var(--text);
-
-  font-family:
-    Inter,
-    "Segoe UI",
-    Arial,
-    sans-serif;
-
+  font-family: var(--sans);
   font-size: 15px;
   line-height: 1.7;
 
@@ -93,7 +100,8 @@ a {
   text-decoration: none;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--olive);
   outline-offset: 5px;
   border-radius: 3px;
@@ -115,6 +123,7 @@ h1,
 h2,
 h3,
 p {
+  margin-top: 0;
   overflow-wrap: break-word;
 }
 
@@ -124,26 +133,32 @@ h3 {
   color: var(--text);
 }
 
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
-}
-
 .accent {
   color: #B18313;
 }
 
-/* 03. Header and navigation */
+.eyebrow {
+  margin-bottom: 14px;
+
+  color: #747B30;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+
+/* 03. HEADER AND NAVIGATION */
 
 .header {
   position: sticky;
   top: 0;
   z-index: 100;
+
   background: rgba(53, 42, 24, 0.96);
   backdrop-filter: blur(12px);
-  border-bottom: none;
 }
 
 .header-nav {
@@ -162,11 +177,10 @@ p {
 
 .header-nav a {
   position: relative;
-
   padding: 7px 0;
 
   color: #EFE6DE;
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.3px;
 
@@ -193,7 +207,7 @@ p {
 
 .header-nav a:hover,
 .header-nav a[aria-current="page"] {
-  color: #FFCA39;
+  color: var(--yellow);
 }
 
 .header-nav a:hover::after,
@@ -201,7 +215,8 @@ p {
   transform: scaleX(1);
 }
 
-/* 04. Main layout */
+
+/* 04. MAIN LAYOUT */
 
 main {
   width: min(100%, var(--container));
@@ -209,26 +224,20 @@ main {
   padding-inline: var(--page-padding);
 }
 
-.eyebrow {
-  margin-bottom: 14px;
-
-  color: #747B30;
-  font-family: monospace;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 1.8px;
-  line-height: 1.6;
-  text-transform: uppercase;
+.section-divider {
+  margin: 40px 0;
+  border: none;
+  border-top: 1px solid var(--border);
 }
 
-/* 05. Hero */
+
+/* 05. HERO */
 
 .hero {
   position: relative;
   isolation: isolate;
 
   padding: 120px 0 90px;
-
   border-bottom: 1px solid var(--border);
 }
 
@@ -246,7 +255,7 @@ main {
   margin-bottom: 18px;
 
   color: var(--muted);
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: clamp(14px, 2vw, 17px);
 }
 
@@ -272,12 +281,13 @@ main {
   margin: 54px 0 0;
 
   color: var(--subtle);
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 1.3px;
 }
 
-/* 06. Buttons */
+
+/* 06. BUTTONS */
 
 .button {
   display: inline-flex;
@@ -325,12 +335,8 @@ main {
   transform: translateY(-2px);
 }
 
-/* 07. Section headings */
 
-.projects-section {
-  padding: 80px 0;
-  border-bottom: 1px solid var(--border);
-}
+/* 07. SECTION HEADINGS */
 
 .section-heading {
   display: flex;
@@ -356,13 +362,13 @@ main {
   letter-spacing: -0.045em;
 }
 
-.section-divider {
-  border: none;
-  border-top: 1px solid #D9CFC4;
-  margin: 40px 0;
-}
 
-/* 08. Project cards */
+/* 08. PROJECTS */
+
+.projects-section {
+  padding: 80px 0;
+  border-bottom: 1px solid var(--border);
+}
 
 .project-grid {
   display: grid;
@@ -395,9 +401,7 @@ main {
 .project-card:hover {
   background: var(--surface-hover);
   border-color: var(--olive);
-
   box-shadow: 0 12px 28px rgba(53, 42, 24, 0.06);
-
   transform: translateY(-4px);
 }
 
@@ -405,7 +409,7 @@ main {
   margin-bottom: 24px;
 
   color: #747B30;
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 1.2px;
@@ -450,7 +454,8 @@ main {
   gap: 11px;
 }
 
-/* 09. Text links */
+
+/* 09. TEXT LINKS */
 
 .text-link {
   display: inline-flex;
@@ -471,7 +476,70 @@ main {
   gap: 12px;
 }
 
-/* 10. Chroma Flower Radio */
+
+/* 10. FEATURED VIDEOS */
+
+.videos-section {
+  width: 100%;
+  margin: 80px auto;
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+
+  margin-top: 32px;
+}
+
+.video-card {
+  min-width: 0;
+}
+
+.video-player {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+
+  background: var(--surface);
+  border-radius: var(--radius-md);
+}
+
+.video-player iframe {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-info {
+  margin-top: 16px;
+}
+
+.video-category {
+  margin-bottom: 8px;
+
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.video-info h3 {
+  margin-bottom: 6px;
+}
+
+.video-info > p:last-child {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* 11. CHROMA FLOWER RADIO */
 
 .radio-section {
   display: grid;
@@ -480,7 +548,6 @@ main {
   gap: 48px;
 
   padding: 80px 0;
-
   border-bottom: 1px solid var(--border);
 }
 
@@ -530,7 +597,7 @@ main {
   margin-bottom: 0;
 
   color: var(--subtle);
-  font-family: monospace;
+  font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 1px;
 }
@@ -542,15 +609,14 @@ main {
 
   background: var(--olive);
   border-radius: 50%;
-
   box-shadow: 0 0 0 4px rgba(165, 176, 75, 0.16);
 }
 
-/* 11. Closing section */
+
+/* 12. CLOSING SECTION */
 
 .closing-section {
   position: relative;
-
   padding: 95px 16px;
   text-align: center;
 }
@@ -575,7 +641,510 @@ main {
   line-height: 1.9;
 }
 
-/* 12. Footer */
+
+/* 13. TEAM PAGE */
+
+.team-section {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 70px 0;
+}
+
+.team-intro {
+  max-width: 600px;
+  margin-bottom: 32px;
+
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 24px;
+
+  margin-top: 32px;
+}
+
+.team-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background var(--transition);
+}
+
+.team-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--olive);
+  box-shadow: 0 12px 28px rgba(53, 42, 24, 0.06);
+  transform: translateY(-4px);
+}
+
+.team-photo {
+  width: 140px;
+  height: 140px;
+
+  margin: 24px auto 0;
+  overflow: hidden;
+
+  border-radius: 10px;
+  background: var(--soft-yellow);
+}
+
+.team-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-info {
+  padding: 20px 24px 24px;
+}
+
+.team-info .eyebrow {
+  margin-bottom: 10px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+}
+
+.team-info h3 {
+  margin: 0 0 8px;
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.team-role {
+  margin: 0 0 8px;
+
+  color: var(--olive);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.team-age {
+  margin: 0 0 14px;
+
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.team-description {
+  margin: 0;
+
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+
+/* 14. DISCOGRAPHY PAGE */
+
+.discography-hero {
+  padding-top: 90px;
+  padding-bottom: 65px;
+}
+
+.discography-hero h1 {
+  max-width: 850px;
+  margin: 14px 0 18px;
+
+  font-size: clamp(44px, 8vw, 76px);
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+}
+
+.discography-section {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  align-items: start;
+  gap: 55px;
+
+  width: 100%;
+  margin: 0;
+  padding: 65px 0 90px;
+}
+
+
+/* Artist sidebar */
+
+.discography-sidebar {
+  position: sticky;
+  top: 100px;
+  min-width: 0;
+}
+
+.discography-sidebar h2 {
+  margin: 8px 0 22px;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.artist-navigation {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  border-top: 1px solid var(--border);
+}
+
+.artist-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  padding: 13px 12px;
+
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+
+  background: transparent;
+  color: var(--muted);
+
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+.artist-tab:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.artist-tab.active {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.artist-tab-count,
+.artist-count {
+  flex: 0 0 auto;
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.discography-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-top: 25px;
+  padding-top: 15px;
+
+  border-top: 1px solid var(--border);
+
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.discography-total strong {
+  color: var(--text);
+  font-size: 14px;
+}
+
+
+/* Category content */
+
+.discography-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.discography-content > .artist-category {
+  display: none !important;
+  width: 100%;
+  min-width: 0;
+}
+
+.discography-content > .artist-category.active {
+  display: block !important;
+  animation: discographyFade 220ms ease;
+}
+
+.category-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.category-header .eyebrow {
+  margin-bottom: 8px;
+}
+
+.category-header h2 {
+  margin: 0;
+
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+
+.category-total {
+  flex: 0 0 auto;
+
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+
+/* Album grid */
+
+.discography-content .album-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  align-items: start;
+  gap: 26px 18px;
+
+  width: 100%;
+}
+
+.discography-content .album-card {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+}
+
+.album-link {
+  display: block;
+  color: inherit;
+}
+
+.album-cover {
+  display: block;
+
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.album-cover img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+  max-width: none;
+
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+
+.album-link:hover .album-cover img {
+  transform: scale(1.045);
+}
+
+.album-info {
+  padding-top: 12px;
+}
+
+.album-info h3 {
+  margin: 0 0 5px;
+
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.album-artist,
+.album-year {
+  margin: 0;
+  font-size: 12px;
+}
+
+.album-artist {
+  color: var(--muted);
+}
+
+.album-year {
+  margin-top: 5px;
+
+  color: var(--subtle);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+
+/* 15. ABOUT PAGE */
+
+.about-introduction,
+.about-philosophy {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 55px;
+
+  padding: 90px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-introduction-content,
+.about-philosophy-content {
+  max-width: 720px;
+}
+
+.about-introduction-content h2,
+.about-philosophy-content h2 {
+  max-width: 600px;
+  margin: 0 0 28px;
+
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.about-introduction-content p,
+.about-philosophy-content p {
+  max-width: 620px;
+
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+
+/* Areas of activity */
+
+.about-areas,
+.about-ecosystem {
+  padding: 90px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.about-section-header {
+  margin-bottom: 45px;
+}
+
+.about-section-header h2 {
+  margin: 12px 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.about-section-header > p:last-child {
+  color: var(--muted);
+}
+
+.about-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+
+.about-area {
+  min-height: 220px;
+  padding: 28px;
+
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.about-area-number {
+  color: var(--subtle);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.about-area h3 {
+  margin: 35px 0 12px;
+}
+
+.about-area p {
+  max-width: 420px;
+
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+
+/* Ecosystem list */
+
+.about-ecosystem-list {
+  border-top: 1px solid var(--border);
+}
+
+.ecosystem-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.ecosystem-name {
+  font-weight: 600;
+}
+
+.ecosystem-description {
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: right;
+}
+
+
+/* About closing */
+
+.about-closing {
+  padding: 110px 0;
+  text-align: center;
+}
+
+.about-closing h2 {
+  margin: 25px 0;
+
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.05;
+}
+
+.about-link {
+  display: inline-block;
+  margin-top: 20px;
+
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+
+  transition: var(--transition);
+}
+
+.about-link:hover {
+  opacity: 0.6;
+}
+
+
+/* 16. FOOTER */
 
 .footer {
   padding: 32px var(--page-padding);
@@ -604,17 +1173,38 @@ main {
   color: var(--subtle);
 }
 
-/* 13. Tablet */
+
+/* 17. ANIMATIONS */
+
+@keyframes discographyFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* 18. TABLET */
 
 @media (max-width: 900px) {
+
   :root {
     --page-padding: 24px;
   }
+
+  /* Hero */
 
   .hero {
     padding-top: 95px;
     padding-bottom: 75px;
   }
+
+  /* Projects */
 
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -625,21 +1215,61 @@ main {
     min-height: 210px;
   }
 
+  /* Radio */
+
   .radio-section {
     gap: 28px;
   }
+
+  /* Discography */
+
+  .discography-section {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .discography-sidebar {
+    position: static;
+  }
+
+  .artist-navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+    border-top: 0;
+  }
+
+  .artist-tab {
+    width: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+  }
+
+  /* About */
+
+  .about-introduction,
+  .about-philosophy {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
 }
 
-/* 14. Mobile */
+
+/* 19. MOBILE */
 
 @media (max-width: 600px) {
+
   :root {
     --page-padding: 18px;
   }
 
+  /* Header */
+
   .header-nav {
     justify-content: center;
     gap: 4px 20px;
+
     min-height: 62px;
     padding-block: 12px;
   }
@@ -648,19 +1278,16 @@ main {
     font-size: 11px;
   }
 
+  /* Hero */
+
   .hero {
     padding-top: 76px;
     padding-bottom: 60px;
   }
 
-  .hero::before {
-    top: 55px;
-    right: 2%;
-    opacity: 0.65;
-  }
-
   .hero h1 {
     max-width: 100%;
+
     font-size: clamp(42px, 11vw, 62px);
     letter-spacing: -0.06em;
   }
@@ -673,6 +1300,8 @@ main {
     margin-top: 40px;
     font-size: 9px;
   }
+
+  /* Projects */
 
   .projects-section {
     padding: 60px 0;
@@ -698,6 +1327,19 @@ main {
     padding: 23px;
   }
 
+  /* Featured Videos */
+
+  .videos-section {
+    margin: 60px auto;
+  }
+
+  .videos-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* Radio */
+
   .radio-section {
     grid-template-columns: minmax(0, 1fr);
     gap: 25px;
@@ -717,18 +1359,109 @@ main {
     height: 352px;
   }
 
+  /* Team */
+
+  .team-section {
+    padding: 48px 0;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .team-photo {
+    width: 120px;
+    height: 120px;
+    margin-top: 20px;
+  }
+
+  .team-info {
+    padding: 18px 20px 22px;
+  }
+
+  /* Discography */
+
+  .discography-hero {
+    padding-top: 70px;
+    padding-bottom: 48px;
+  }
+
+  .discography-section {
+    padding: 45px 0 65px;
+    gap: 24px;
+  }
+
+  .artist-navigation {
+    gap: 6px;
+  }
+
+  .artist-tab {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .category-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .discography-content .album-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px 12px;
+  }
+
+  /* About */
+
+  .about-introduction,
+  .about-philosophy,
+  .about-areas,
+  .about-ecosystem {
+    padding: 60px 0;
+  }
+
+  .about-areas-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ecosystem-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ecosystem-description {
+    text-align: left;
+  }
+
+  /* Closing */
+
   .closing-section {
     padding: 70px 0;
   }
 
+  /* Footer */
+
   .footer {
     padding: 28px 18px;
   }
+
 }
 
-/* 15. Small mobile */
+
+/* 20. SMALL MOBILE */
+
+@media (max-width: 520px) {
+
+  .videos-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
 
 @media (max-width: 360px) {
+
   .header-nav {
     gap: 4px 14px;
   }
@@ -749,11 +1482,14 @@ main {
   .project-card h3 {
     font-size: 20px;
   }
+
 }
 
-/* 16. Reduced motion accessibility */
+
+/* 21. ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
+
   html {
     scroll-behavior: auto;
   }
@@ -761,237 +1497,13 @@ main {
   *,
   *::before,
   *::after {
-    scroll-behavior: auto;
-    animation-duration: 0.01ms ;
-    animation-iteration-count: 1;
-    transition-duration: 0.01ms;
-  }
-}
-
-/*TEAM SECTION*/
-
-.team-section {
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 70px 0;
-}
-
-.team-intro {
-  max-width: 600px;
-  margin-bottom: 32px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-/* Grid: 2 colunas */
-
-.team-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  margin-top: 32px;
-  align-items: stretch;
-}
-
-/* Card individual */
-
-.team-card {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  transition:
-    transform var(--transition),
-    border-color var(--transition);
-}
-
-.team-card:hover {
-  background: var(--surface-hover);
-  border-color: var(--olive);
-  box-shadow: 0 12px 28px rgba(53, 42, 24, 0.06);
-  transform: translateY(-4px);
-}
-
-/* Foto menor e centralizada */
-
-.team-photo {
-  width: 140px;
-  height: 140px;
-  margin: 24px auto 0;
-  overflow: hidden;
-  border-radius: 10px;
-  background: var(--soft-yellow);
-}
-
-.team-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Informações do membro */
-
-.team-info {
-  padding: 20px 24px 24px;
-}
-
-.team-info .eyebrow {
-  margin-bottom: 10px;
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-}
-
-.team-info h3 {
-  margin: 0 0 8px;
-  color: var(--text);
-  font-size: 1.4rem;
-  line-height: 1.3;
-}
-
-.team-role {
-  margin: 0 0 8px;
-  color: var(--olive);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.team-age {
-  margin: 0 0 14px;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-.team-description {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.7;
-}
-
-@media (max-width: 600px) {
-  .team-section {
-    padding: 48px var(--page-padding);
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 
-  .team-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .discography-content > .artist-category.active {
+    animation: none;
   }
 
-  .team-photo {
-    width: 120px;
-    height: 120px;
-    margin-top: 20px;
-  }
-
-  .team-info {
-    padding: 18px 20px 22px;
-  }
-}
-
-/* DISCOGRAPHY */
-
-.discography-section {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 70px 28px;
-}
-
-.discography-intro {
-  max-width: 600px;
-  margin-bottom: 36px;
-  color: var(--muted);
-  line-height: 1.8;
-}
-
-/* Grid de 4 colunas */
-
-.discography-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 28px 22px;
-  margin-top: 36px;
-}
-
-/* Card do álbum */
-
-.album-card {
-  min-width: 0;
-  overflow: hidden;
-}
-
-.album-cover {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background: var(--soft-yellow);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-}
-
-.album-cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 250ms ease;
-}
-
-.album-card:hover .album-cover img {
-  transform: scale(1.04);
-}
-
-/* Informações do álbum */
-
-.album-info {
-  padding-top: 12px;
-}
-
-.album-info h3 {
-  margin: 0 0 6px;
-  color: var(--text);
-  font-size: 1rem;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
-
-.album-artist {
-  margin: 0 0 4px;
-  color: var(--muted);
-  font-size: 0.88rem;
-}
-
-.album-year {
-  margin: 0;
-  color: var(--subtle);
-  font-size: 0.8rem;
-  font-family: monospace;
-}
-
-/* Tablets: 2 colunas */
-
-@media (max-width: 800px) {
-  .discography-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px 18px;
-  }
-}
-
-/* Celulares pequenos */
-
-@media (max-width: 420px) {
-  .discography-section {
-    padding: 48px 20px;
-  }
-
-  .discography-grid {
-    gap: 22px 14px;
-  }
-
-  .album-info h3 {
-    font-size: 0.9rem;
-  }
 }

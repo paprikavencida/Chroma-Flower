@@ -1,17 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Descrição da página — Chroma Flower.">
-  <meta name="theme-color" content="#352A18">
-  <title>chroma flower | records</title>
+  <meta name="description" content="Music releases from Chroma Flower Records.">
 
-  <link rel="icon" href="../assets/img/favicon.ico">
+  <title>discography | chroma flower</title>
+
   <link rel="stylesheet" href="../style.css">
-
+  <script src="../main.js" defer></script>
 </head>
 
 <body>
@@ -27,128 +25,332 @@
 
     </nav>
   </header>
+
   <main>
 
-    <section class="hero" aria-labelledby="page-title">
-
-      <p class="eyebrow">CHROMA FLOWER / PAGE 006</p>
-
-      <h1 id="page-title">Discografia<span class="accent">.</span></h1>
-
-      <p class="hero-subtitle">chroma flower records.</p>
+    <section class="hero discography-hero">
+      <p class="eyebrow">CHROMA FLOWER RECORDS</p>
+      <h1>Discography</h1>
 
       <p class="hero-description">
-        Este é um texto de placeholder. Substitua este conteúdo
-        pela introdução da página que você está criando.
+        A collection of music, releases and creative works.
       </p>
 
+      <p class="hero-index">
+        MUSIC / RELEASES / 2021 — 2027
+      </p>
     </section>
 
-    <!-- Discography section -->
-    <section class="discography-section">
+    <section class="discography-section" aria-label="Artist discography">
 
-      <div class="discography-grid">
+      <aside class="discography-sidebar">
 
-        <!-- Album 01 -->
-        <article class="album-card">
+        <h2>Artists</h2>
 
-          <div class="album-cover">
-            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Nome do Álbum no Spotify">
-              <img src="../assets/img/albuns/Sometimes - LP Cover.png" alt="Capa do álbum Nome do Álbum" loading="lazy">
-            </a>
+        <nav class="artist-navigation" aria-label="Filter releases by artist">
+
+          <button
+            class="artist-tab active"
+            type="button"
+            data-category="other-phantom"
+            aria-pressed="true">
+            <span>Other Phantom</span>
+            <span class="artist-count" data-count="other-phantom">03</span>
+          </button>
+
+          <button
+            class="artist-tab"
+            type="button"
+            data-category="metronoguide"
+            aria-pressed="false">
+            <span>Metronoguide</span>
+            <span class="artist-count" data-count="metronoguide">02</span>
+          </button>
+
+          <button
+            class="artist-tab"
+            type="button"
+            data-category="blur-garden"
+            aria-pressed="false">
+            <span>Blur Garden</span>
+            <span class="artist-count" data-count="blur-garden">04</span>
+          </button>
+
+        </nav>
+
+        <div class="discography-total">
+          <span>Total releases</span>
+          <strong id="total-releases">09</strong>
+        </div>
+
+      </aside>
+
+      <div class="discography-content">
+
+        <!-- OTHER PHANTOM -->
+
+        <section
+          class="artist-category active"
+          data-category="other-phantom"
+          aria-labelledby="other-phantom-title">
+
+          <header class="category-header">
+            <div>
+              <p class="eyebrow">ARTIST / 001</p>
+              <h2 id="other-phantom-title">other phantom</h2>
+            </div>
+
+            <span class="category-total">03 RELEASES</span>
+          </header>
+
+          <div class="album-grid">
+
+            <article class="album-card">
+              <a class="album-link" href="#" aria-label="Sometimes by Other Phantom, 2026">
+                <div class="album-cover">
+                  <img
+                    src="../assets/img/albuns/sometimes.png"
+                    alt="Sometimes album cover"
+                    loading="lazy">
+                </div>
+
+                <div class="album-info">
+                  <h3>Sometimes</h3>
+                  <p class="album-artist">other phantom</p>
+                  <p class="album-year">2027</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="album-card">
+              <a
+                class="album-link"
+                href="https://soundcloud.com/whyphantoom/sets/few-day"
+                aria-label="Few day' by Other Phantom, 2022">
+
+                <div class="album-cover">
+                  <img
+                    src="../assets/img/albuns/fewday.png"
+                    alt="Few day' album cover"
+                    loading="lazy">
+                </div>
+
+                <div class="album-info">
+                  <h3>Few day'</h3>
+                  <p class="album-artist">other phantom</p>
+                  <p class="album-year">2022</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="album-card">
+              <a
+                class="album-link"
+                href="https://soundcloud.com/whyphantoom/sets/unnamed-songs"
+                aria-label="Unnamed Songs by Other Phantom, 2021">
+
+                <div class="album-cover">
+                  <img
+                    src="../assets/img/albuns/unnamed songs.png"
+                    alt="Unnamed Songs album cover"
+                    loading="lazy">
+                </div>
+
+                <div class="album-info">
+                  <h3>Unnamed Songs</h3>
+                  <p class="album-artist">other phantom</p>
+                  <p class="album-year">2021</p>
+                </div>
+              </a>
+            </article>
 
           </div>
+        </section>
 
-          <div class="album-info">
-            <h3>Sometimes</h3>
-            <p class="album-artist">other phantom</p>
-            <p class="album-year">2026</p>
+        <!-- METRONOGUIDE -->
+
+        <section
+          class="artist-category"
+          data-category="metronoguide"
+          aria-labelledby="metronoguide-title"
+          hidden>
+
+          <header class="category-header">
+            <div>
+              <p class="eyebrow">ARTIST / 002</p>
+              <h2 id="metronoguide-title">metronoguide</h2>
+            </div>
+
+            <span class="category-total">02 RELEASES</span>
+          </header>
+
+          <div class="album-grid">
+
+            <article class="album-card">
+              <a
+                class="album-link"
+                href="#"
+                aria-label="Brilhe como se fosse a última vez by Metronoguide, 2026">
+
+                <div class="album-cover">
+                  <img
+                    src="../assets/img/albuns/brilhe.png"
+                    alt="Brilhe como se fosse a última vez album cover"
+                    loading="lazy">
+                </div>
+
+                <div class="album-info">
+                  <h3>Brilhe como se fosse a última vez</h3>
+                  <p class="album-artist">metronoguide</p>
+                  <p class="album-year">2026</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="album-card">
+              <a
+                class="album-link"
+                href="https://open.spotify.com/intl-pt/album/67u9hlcVEOrwsAuoMy2Fjc?si=RS7gFgdXTUm7mHn-D7Q6BA"
+                aria-label="Those bad days by Metronoguide, 2025">
+
+                <div class="album-cover">
+                  <img
+                    src="../assets/img/albuns/those bad days.png"
+                    alt="Those bad days album cover"
+                    loading="lazy">
+                </div>
+
+                <div class="album-info">
+                  <h3>Those bad days</h3>
+                  <p class="album-artist">metronoguide</p>
+                  <p class="album-year">2025</p>
+                </div>
+              </a>
+            </article>
+
           </div>
+        </section>
 
-        </article>
+        <!-- BLUR GARDEN -->
 
+        <section
+          class="artist-category"
+          data-category="blur-garden"
+          aria-labelledby="blur-garden-title"
+          hidden>
 
-        <!-- Album 02 -->
-        <article class="album-card">
+          <header class="category-header">
+            <div>
+              <p class="eyebrow">ARTIST / 003</p>
+              <h2 id="blur-garden-title">blur garden</h2>
+            </div>
 
-          <div class="album-cover">
-            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Nome do Álbum no Spotify">
-              <img src="../assets/img/albuns/Those bad days - EP Cover.png" alt="Capa do álbum Nome do Álbum" loading="lazy">
-            </a>
+            <span class="category-total">04 RELEASES</span>
+          </header>
+
+          <div class="album-grid">
+
+            <article class="album-card">
+              <a
+                class="album-link"
+                href="#"
+                aria-label="middle waves by Blur Garden, 2027">
+
+                <div class="album-cover">
+                  <img
+                    src="#"
+                    alt="middle waves album cover"
+                    loading="lazy">
+                </div>
+
+                <div class="album-info">
+                  <h3>necstation</h3>
+                  <p class="album-artist">blur garden</p>
+                  <p class="album-year">2028</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="album-card">
+              <a
+                class="album-link"
+                href="#"
+                aria-label="middle waves by Blur Garden, 2027">
+
+                <div class="album-cover">
+                  <img
+                    src="#"
+                    alt="frequências florais album cover"
+                    loading="lazy">
+                </div>
+
+                <div class="album-info">
+                  <h3>frequências florais</h3>
+                  <p class="album-artist">blur garden</p>
+                  <p class="album-year">2027</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="album-card">
+              <a
+                class="album-link"
+                href="#"
+                aria-label="middle waves by Blur Garden, 2027">
+
+                <div class="album-cover">
+                  <img
+                    src="../assets/img/albuns/middle waves.png"
+                    alt="middle waves album cover"
+                    loading="lazy">
+                </div>
+
+                <div class="album-info">
+                  <h3>middle waves</h3>
+                  <p class="album-artist">blur garden</p>
+                  <p class="album-year">2027</p>
+                </div>
+              </a>
+            </article>
+
+            <article class="album-card">
+              <a
+                class="album-link"
+                href="https://open.spotify.com/intl-pt/album/378nEZzkoxCaiVMpfJ7JGR?si=-WPxenypSN2KfdieYaiJIg"
+                aria-label="my work space ambient by Blur Garden, 2026">
+
+                <div class="album-cover">
+                  <img
+                    src="../assets/img/albuns/mwsa.png"
+                    alt="my work space ambient album cover"
+                    loading="lazy">
+                </div>
+
+                <div class="album-info">
+                  <h3>my work space ambient</h3>
+                  <p class="album-artist">blur garden</p>
+                  <p class="album-year">2026</p>
+                </div>
+              </a>
+            </article>
 
           </div>
-
-          <div class="album-info">
-            <h3>Those bad days</h3>
-            <p class="album-artist">metronoguide</p>
-            <p class="album-year">2025</p>
-          </div>
-
-        </article>
-
-
-        <!-- Album 03 -->
-        <article class="album-card">
-
-          <div class="album-cover">
-            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Nome do Álbum no Spotify">
-              <img src="../assets/img/albuns/Few day - EP Cover.png" alt="Capa do álbum Nome do Álbum" loading="lazy">
-            </a>
-
-          </div>
-
-          <div class="album-info">
-            <h3>Few day'</h3>
-            <p class="album-artist">other phantom</p>
-            <p class="album-year">2022</p>
-          </div>
-
-        </article>
-
-
-        <!-- Album 04 -->
-        <article class="album-card">
-
-          <div class="album-cover">
-            <a href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer" aria-label="Ouvir Nome do Álbum no Spotify">
-              <img src="../assets/img/albuns/Unnamed Songs - EP Cover.png" alt="Capa do álbum Nome do Álbum" loading="lazy">
-            </a>
-
-          </div>
-
-          <div class="album-info">
-            <h3>Unnamed Songs</h3>
-            <p class="album-artist">other phantom</p>
-            <p class="album-year">2021</p>
-          </div>
-
-        </article>
+        </section>
 
       </div>
-
     </section>
-
-    <!-- Você pode adicionar mais seções antes de fechar o main. -->
-
 
   </main>
 
   <footer class="footer">
 
-    <a class="footer-brand" href="../index.html">
-      CHROMA FLOWER<span class="accent">.</span>
-    </a>
-
-    <p>Independent by nature. Creative by design.</p>
-
     <p class="footer-copy">
-      © 2026 Chroma Flower. All rights reserved.
+      © <span id="copyright-year"></span> Chroma Flower
     </p>
 
+    <p>part of the chroma flower creative ecosystem.</p>
+
   </footer>
-
-
-  <script src="../js/main.js"></script>
 
 </body>
 </html>

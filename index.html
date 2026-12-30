@@ -17,83 +17,56 @@
   <link rel="icon" href="assets/img/favicon.ico">
   <link rel="stylesheet" href="style.css">
 
+  <script src="main.js" defer></script>
 </head>
 
 <body>
 
-  <!-- Header -->
   <header class="header">
-    <nav class="header-nav" aria-label="Navegação principal">
 
+    <nav class="header-nav" aria-label="Navegação principal">
       <a href="index.html" aria-current="page">home</a>
       <a href="pages/about.html">about</a>
       <a href="pages/team.html">team</a>
       <a href="pages/projects.html">projects</a>
       <a href="pages/contact.html">contact</a>
-
     </nav>
+
   </header>
 
   <main>
 
-    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
-
-      <p class="eyebrow">
-        INDEPENDENT CREATIVE ECOSYSTEM
-      </p>
 
       <h1 id="hero-title">
         Chroma Flower<span class="accent">.</span>
       </h1>
-
-      <p class="hero-subtitle">
-        Creative Technology & Media.
-      </p>
 
       <p class="hero-description">
         Um ecossistema independente dedicado à criação de projetos,
         ferramentas e experiências que conectam tecnologia, arte e música.
       </p>
 
-      <div class="hero-actions">
-
-        <a class="button button-primary" href="pages/projects.html">
-          explore projects <span aria-hidden="true">↗</span>
-        </a>
-
-        <a class="button button-secondary" href="pages/about.html">
-          about us
-        </a>
-
-      </div>
-
-      <p class="hero-index">
-        CF / 001 — GROWING INDEPENDENTLY
-      </p>
-
     </section>
 
-
-    <!-- Featured projects -->
+    <!-- Featured Projects -->
     <section class="projects-section" aria-labelledby="projects-title">
 
       <div class="section-heading">
-
         <div>
-          <p class="eyebrow">WHAT WE CREATE</p>
-          <h2 id="projects-title">Explore the ecosystem<span class="accent">.</span></h2>
+          <h2 id="projects-title">
+            <p class="eyebrow">WHAT WE CREATE</p>
+            Explore the ecosystem<span class="accent">.</span>
+          </h2>
         </div>
-
       </div>
-
 
       <div class="project-grid">
 
-        <!-- Records -->
+        <!-- Chroma Flower Records -->
         <article class="project-card">
 
-          <p class="project-number">01 / MUSIC</p>
+          <p class="project-number">music</p>
 
           <h3>Records</h3>
 
@@ -101,15 +74,16 @@
             Um espaço dedicado à música, aos lançamentos e à exploração sonora.
           </p>
 
-          <a href="pages/records.html" class="project-link">explore records.</a>
+          <a href="pages/records.html" class="project-link">
+            explore records.
+          </a>
 
         </article>
-
 
         <!-- Community -->
         <article class="project-card">
 
-          <p class="project-number">02 / COMMUNITY</p>
+          <p class="project-number">community</p>
 
           <h3>Comunidade</h3>
 
@@ -118,15 +92,16 @@
             ideias e participar do ecossistema Chroma Flower.
           </p>
 
-          <a href="https://discord.gg/rQWR58uDZa" class="project-link">meet the community.</a>
+          <a href="#" class="project-link">
+            meet the community.
+          </a>
 
         </article>
-
 
         <!-- Warped Blossom -->
         <article class="project-card">
 
-          <p class="project-number">03 / EXPERIMENTAL</p>
+          <p class="project-number">warpedblossom</p>
 
           <h3>Warped Blossom</h3>
 
@@ -135,7 +110,30 @@
             possibilidades criativas.
           </p>
 
-          <a href="https://sandwiche.me/warpedblossom" class="project-link">flourish in singularity.</a>
+          <a
+            href="https://sandwiche.me/warpedblossom"
+            class="project-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            flourish in singularity.
+          </a>
+
+        </article>
+
+        <!-- Vögler Studios -->
+        <article class="project-card">
+
+          <p class="project-number">vögler studios</p>
+
+          <h3>Vögler Studios</h3>
+
+          <p>
+            Um estúdio independente dedicado à produção audiovisual,
+            criação de conteúdo e desenvolvimento de projetos de mídia.
+          </p>
+
+          <a href="#" class="project-link"> explore the studio.</a>
 
         </article>
 
@@ -144,8 +142,97 @@
     </section>
 
 
+    <!-- Featured Videos -->
+    <section class="videos-section" aria-labelledby="videos-title">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">AUDIOVISUAL / SELECTED WORKS</p>
+
+          <h2 id="videos-title">
+            Featured Videos<span class="accent">.</span>
+          </h2>
+        </div>
+
+        <a href="pages/clips.html" class="text-link">
+          view all videos
+        </a>
+
+      </div>
+
+      <div class="videos-grid">
+
+        <!-- Video 01 -->
+        <article class="video-card">
+
+          <div class="video-player">
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_1"
+              title="Videoclipe 01"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-info">
+            <h3>Nome da música</h3>
+            <p>Nome do artista</p>
+          </div>
+
+        </article>
+
+        <!-- Video 02 -->
+        <article class="video-card">
+
+          <div class="video-player">
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_2"
+              title="Videoclipe 02"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-info">
+            <h3>Nome da música</h3>
+            <p>Nome do artista</p>
+          </div>
+
+        </article>
+
+        <!-- Video 03 -->
+        <article class="video-card">
+
+          <div class="video-player">
+            <iframe
+              src="https://www.youtube.com/embed/VIDEO_ID_3"
+              title="Videoclipe 03"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-info">
+            <h3>Nome da música</h3>
+            <p>Nome do artista</p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
     <!-- Chroma Flower Radio -->
-    <section class="radio-section" id="radio" aria-labelledby="radio-title">
+    <section
+      class="radio-section"
+      id="radio"
+      aria-labelledby="radio-title"
+    >
 
       <div class="radio-info">
 
@@ -177,31 +264,10 @@
           style="border: 0; border-radius: 12px;"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
           loading="lazy"
-          allowfullscreen>
-        </iframe>
+          allowfullscreen
+        ></iframe>
 
       </div>
-
-    </section>
-
-
-    <!-- Closing statement -->
-    <section class="closing-section">
-
-      <p class="eyebrow">ALWAYS IN PROGRESS</p>
-
-      <h2>
-        Ideas grow into things<span class="accent">.</span>
-      </h2>
-
-      <p>
-        Um ecossistema em constante evolução. Mais projetos, mais
-        experimentos e novas formas de criar.
-      </p>
-
-      <a class="text-link" href="pages/contact.html">
-        get in touch ↗
-      </a>
 
     </section>
 
@@ -209,20 +275,13 @@
 
   <footer class="footer">
 
-    <a class="footer-brand" href="index.html">
-      CHROMA FLOWER<span class="accent">.</span>
-    </a>
-
-    <p>Independent by nature. Creative by design.</p>
-
     <p class="footer-copy">
-      © 2026 Chroma Flower. All rights reserved.
+      © <span id="copyright-year"></span> Chroma Flower
     </p>
 
+    <p>part of the chroma flower creative ecosystem.</p>
+
   </footer>
-
-
-  <script src="js/main.js"></script>
 
 </body>
 </html>
