@@ -1507,3 +1507,24 @@ main {
   }
 
 }
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  margin-right: auto;
+  padding: 0 28px;
+}
+
+.header-logo img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  
+}
